@@ -12,4 +12,4 @@ for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":5173" ^| findstr "LISTENING
 )
 
 echo [INFO] Seluruh proses server berhasil dihentikan.
-timeout /t 2 >nul
+ping 127.0.0.1 -n 2 >nul

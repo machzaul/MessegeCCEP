@@ -32,7 +32,7 @@ start "CocaCola-WordWall-Server" cmd /k "npm.cmd run dev"
 
 REM 4. Tunggu beberapa detik agar server siap
 echo [INFO] Menunggu server aktif...
-timeout /t 4 /nobreak >nul
+ping 127.0.0.1 -n 4 >nul
 
 REM 5. Buka layar di browser default
 echo [INFO] Membuka layar otomatis di browser...
