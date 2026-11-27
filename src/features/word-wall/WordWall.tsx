@@ -26,7 +26,7 @@ function isWebGLAvailable(): boolean {
   }
 }
 
-export type ResolutionPreset = 'auto' | '5376x1536' | '1920x1152' | '1920x1080';
+export type ResolutionPreset = 'auto' | '5906x2362' | '5376x1536' | '1920x1152' | '1920x1080';
 
 export const WordWall: React.FC = () => {
   const [contributions, setContributions] = useState<Contribution[]>([]);
@@ -67,6 +67,13 @@ export const WordWall: React.FC = () => {
     const winW = windowSize.w;
     const winH = windowSize.h - (showToolbar ? 62 : 0);
 
+    if (resolutionPreset === '5906x2362') {
+      const targetW = 5906;
+      const targetH = 2362;
+      const scale = Math.min(winW / targetW, winH / targetH);
+      return { width: targetW, height: targetH, scaleFactor: scale };
+    }
+
     if (resolutionPreset === '5376x1536') {
       const targetW = 5376;
       const targetH = 1536;
@@ -89,7 +96,7 @@ export const WordWall: React.FC = () => {
     }
 
     // Default 'auto' mode:
-    // If the physical viewport is ultra-wide (e.g. 5376x1536 on the LED wall),
+    // If the physical viewport is ultra-wide (e.g. 5906x2362 on LED 5x2m, or 5376x1536 on LED 5x3m),
     // it runs 1:1 natively at the exact resolution!
     return {
       width: Math.max(1280, winW),
@@ -232,7 +239,7 @@ export const WordWall: React.FC = () => {
         <div className="wall-bar animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="name">
             <b>Century Wall (30 Words)</b>
-            <span>LED 5×3 m · {dimensions.width}×{dimensions.height} px · CCEP Sales Rally 2027</span>
+            <span>LED {dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : '5×2m / 5×3m'} · {dimensions.width}×{dimensions.height} px · CCEP Sales Rally 2027</span>
           </div>
 
           {/* Resolution Selector */}
@@ -246,6 +253,14 @@ export const WordWall: React.FC = () => {
                 title="Menyesuaikan otomatis ke ukuran layar penuh / monitor yang digunakan"
               >
                 Auto <small>Responsif</small>
+              </button>
+              <button
+                type="button"
+                aria-pressed={resolutionPreset === '5906x2362'}
+                onClick={() => setResolutionPreset('5906x2362')}
+                title="Khusus LED Wall 5×2 meter (5906×2362 px)"
+              >
+                5906×2362 <small>LED 5×2m</small>
               </button>
               <button
                 type="button"
@@ -440,7 +455,7 @@ export const WordWall: React.FC = () => {
         {/* Display Resolution Footnote in Mockup mode */}
         {showMockup && (
           <div className="wall-size">
-            LED 5×3 m · {dimensions.width}×{dimensions.height} px
+            LED {dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : 'Display'} · {dimensions.width}×{dimensions.height} px
           </div>
         )}
       </div>
