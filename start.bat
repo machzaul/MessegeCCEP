@@ -27,7 +27,7 @@ for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":5173" ^| findstr "LISTENING
 )
 
 REM 3. Jalankan Server Lokal (Backend Express + Frontend Vite)
-echo [INFO] Menjalankan Server Node.js & Vite...
+echo [INFO] Menjalankan Server Node.js dan Vite...
 start "CocaCola-WordWall-Server" cmd /k "npm.cmd run dev"
 
 REM 4. Tunggu beberapa detik agar server siap
