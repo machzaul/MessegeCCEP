@@ -13,11 +13,14 @@
 
 [ 2. PRASYARAT PERANGKAT LUNAK (SOFTWARE) ]
 -------------------------------------------------------------------------------
-1. Node.js (LTS Version):
-   - Versi yang didukung : Node.js v18.0.0, v20.x LTS, atau v22.x LTS
+1. Node.js (Versi yang Didukung):
+   - Direkomendasikan    : Node.js v22 LTS (misal v22.11+, v22.19+) atau v24
    - Unduh resmi         : https://nodejs.org/en/download
    - Cek versi di CMD    : node -v
    - Cek versi NPM       : npm -v
+   * Catatan Penting: Menggunakan engine database SQLite bawaan resmi dari Node.js
+     (node:sqlite). TIDAK MEMERLUKAN Visual Studio C++, Python, atau node-gyp!
+     Instalasi 100% murni JavaScript/Web, instan dan tanpa proses kompilasi C++.
 
 2. Web Browser:
    - Google Chrome (Rekomendasi untuk mode Kiosk Fullscreen)
@@ -26,9 +29,9 @@
 [ 3. DAFTAR DEPENDENSI PAKET (CORE DEPENDENCIES) ]
 -------------------------------------------------------------------------------
 Backend & Database:
+- node:sqlite         : Built-in (Database lokal SQLite offline bawaan Node.js 22+)
 - express             : v5.2.1   (Server REST API)
 - socket.io           : v4.8.3   (Komunikasi real-time WebSocket)
-- better-sqlite3      : v13.0.3  (Database lokal SQLite offline)
 - zod                 : v4.3.6   (Validasi data input)
 - dotenv              : v17.3.1  (Manajemen konfigurasi environment)
 - cors                : v2.8.6   (Cross-Origin Resource Sharing)

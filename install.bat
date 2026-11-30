@@ -64,6 +64,10 @@ REM ----------------------------------------------------------------------------
 echo [2/3] Menginstall dependensi paket proyek (npm install)...
 echo Mohon tunggu sebentar, proses ini berlangsung sekitar 1-2 menit...
 echo.
+
+REM Bersihkan sisa modul C++ lama jika ada dari instalasi sebelumnya
+if exist "node_modules\better-sqlite3" rmdir /s /q "node_modules\better-sqlite3" >nul 2>nul
+
 call npm.cmd install --no-audit
 if errorlevel 1 (
     echo.

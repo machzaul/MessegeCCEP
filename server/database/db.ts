@@ -1,4 +1,3 @@
-import Database, { Database as DatabaseType } from 'better-sqlite3';
 import fs from 'fs';
 import path from 'path';
 import { config } from '../config';
@@ -24,9 +23,93 @@ export interface WordRecord {
   sort_order: number;
 }
 
-let dbInstance: DatabaseType | null = null;
+export interface StatementInterface {
+  run(...params: any[]): { changes: number; lastInsertRowid: number };
+  get(...params: any[]): any;
+  all(...params: any[]): any[];
+}
 
-export function getDatabase(dbFilePath = config.dbPath): DatabaseType {
+export interface DatabaseInterface {
+  prepare(sql: string): StatementInterface;
+  exec(sql: string): void;
+  pragma(pragmaStr: string): void;
+  transaction<T extends (...args: any[]) => any>(fn: T): T;
+  backup(destinationPath: string): Promise<void>;
+  close(): void;
+}
+
+let dbInstance: DatabaseInterface | null = null;
+
+function createSqliteDatabase(dbFilePath: string): DatabaseInterface {
+  // Built-in Node.js SQLite (available natively in Node.js >= 22.5.0)
+  // Zero external C++ compilation, zero node-gyp, zero Visual Studio requirements.
+  let DatabaseSync: any;
+  try {
+    const sqliteModule = require('node:sqlite');
+    DatabaseSync = sqliteModule.DatabaseSync;
+  } catch (err) {
+    throw new Error(
+      '[DB ERROR] Built-in node:sqlite requires Node.js v22.5.0 or later. ' +
+      'Please install Node.js 22 LTS from https://nodejs.org/'
+    );
+  }
+
+  const rawDb = new DatabaseSync(dbFilePath);
+
+  return {
+    prepare(sql: string): StatementInterface {
+      const stmt = rawDb.prepare(sql);
+      return {
+        run(...params: any[]) {
+          // If first param is an object with named keys, normalize to object or pass as-is
+          if (params.length === 1 && params[0] && typeof params[0] === 'object' && !Array.isArray(params[0])) {
+            return stmt.run(params[0]);
+          }
+          return stmt.run(...params);
+        },
+        get(...params: any[]) {
+          return stmt.get(...params);
+        },
+        all(...params: any[]) {
+          return stmt.all(...params);
+        },
+      };
+    },
+    exec(sql: string): void {
+      rawDb.exec(sql);
+    },
+    pragma(pragmaStr: string): void {
+      rawDb.exec(`PRAGMA ${pragmaStr}`);
+    },
+    transaction<T extends (...args: any[]) => any>(fn: T): T {
+      return ((...args: any[]) => {
+        rawDb.exec('BEGIN');
+        try {
+          const result = fn(...args);
+          rawDb.exec('COMMIT');
+          return result;
+        } catch (err) {
+          rawDb.exec('ROLLBACK');
+          throw err;
+        }
+      }) as T;
+    },
+    async backup(destinationPath: string): Promise<void> {
+      const normalizedPath = destinationPath.replace(/\\/g, '/');
+      if (fs.existsSync(destinationPath)) {
+        try {
+          fs.unlinkSync(destinationPath);
+        } catch {}
+      }
+      rawDb.exec(`VACUUM INTO '${normalizedPath}'`);
+    },
+    close(): void {
+      rawDb.close();
+    },
+  };
+}
+
+export function getDatabase(dbFilePath = config.dbPath): DatabaseInterface {
   if (dbInstance) return dbInstance;
 
   const dbDir = path.dirname(dbFilePath);
@@ -34,7 +117,7 @@ export function getDatabase(dbFilePath = config.dbPath): DatabaseType {
     fs.mkdirSync(dbDir, { recursive: true });
   }
 
-  const db = new Database(dbFilePath);
+  const db = createSqliteDatabase(dbFilePath);
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
 
@@ -85,7 +168,7 @@ export function getDatabase(dbFilePath = config.dbPath): DatabaseType {
       VALUES (@id, @text, @category, @enabled, @sort_order)
     `);
 
-    const insertMany = db.transaction((words) => {
+    const insertMany = db.transaction((words: typeof SEED_WORDS) => {
       for (const word of words) insertWord.run(word);
     });
 
@@ -93,7 +176,7 @@ export function getDatabase(dbFilePath = config.dbPath): DatabaseType {
     console.log(`[DB] Successfully seeded ${SEED_WORDS.length} words.`);
   } else {
     // Synchronize words with current SEED_WORDS definition
-    const syncTx = db.transaction((words) => {
+    const syncTx = db.transaction((words: typeof SEED_WORDS) => {
       // Temporarily rename existing words to prevent UNIQUE(text) clashes during realignment
       db.prepare("UPDATE words SET text = '__sync_' || id").run();
 
@@ -125,7 +208,7 @@ export function getDatabase(dbFilePath = config.dbPath): DatabaseType {
 
   // Seed default settings if not exists
   const countSettings = db.prepare('SELECT COUNT(*) as count FROM settings WHERE key = ?').get('wall_paused') as { count: number };
-  if (countSettings.count === 0) {
+  if (!countSettings || countSettings.count === 0) {
     db.prepare('INSERT INTO settings (key, value, updated_at) VALUES (?, ?, ?)').run(
       'wall_paused',
       'false',
