@@ -1,7 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import { createRequire } from 'node:module';
 import { config } from '../config';
 import { SEED_WORDS } from './seed-words';
+
+const require = createRequire(import.meta.url);
+const { DatabaseSync } = require('node:sqlite');
 
 export interface ContributionRecord {
   id: number;
@@ -41,19 +45,6 @@ export interface DatabaseInterface {
 let dbInstance: DatabaseInterface | null = null;
 
 function createSqliteDatabase(dbFilePath: string): DatabaseInterface {
-  // Built-in Node.js SQLite (available natively in Node.js >= 22.5.0)
-  // Zero external C++ compilation, zero node-gyp, zero Visual Studio requirements.
-  let DatabaseSync: any;
-  try {
-    const sqliteModule = require('node:sqlite');
-    DatabaseSync = sqliteModule.DatabaseSync;
-  } catch (err) {
-    throw new Error(
-      '[DB ERROR] Built-in node:sqlite requires Node.js v22.5.0 or later. ' +
-      'Please install Node.js 22 LTS from https://nodejs.org/'
-    );
-  }
-
   const rawDb = new DatabaseSync(dbFilePath);
 
   return {
