@@ -1,0 +1,83 @@
+===============================================================================
+       COCA-COLA INTERACTIVE WORD WALL & KIOSK - SYSTEM REQUIREMENTS
+===============================================================================
+
+[ 1. SPESIFIKASI SISTEM MINIMUM ]
+-------------------------------------------------------------------------------
+- Sistem Operasi : Windows 10 (64-bit) / Windows 11 (64-bit)
+- Prosesor (CPU) : Intel Core i5 Gen 10 / AMD Ryzen 5 (Rekomendasi: Core i7 / Ryzen 7)
+- Memori (RAM)   : Minimal 8 GB (Rekomendasi: 16 GB untuk rendering 60 FPS)
+- Kartu Grafis   : Integrated GPU (Iris Xe) atau Dedicated GPU (GTX 1650 / RTX 3050+)
+- Port Output    : Minimal 1 Port HDMI/DisplayPort (2 Port jika Mode Dual-Screen Event)
+- Ruang Disk     : Minimal 2 GB ruang penyimpanan kosong
+
+[ 2. PRASYARAT PERANGKAT LUNAK (SOFTWARE) ]
+-------------------------------------------------------------------------------
+1. Node.js (LTS Version):
+   - Versi yang didukung : Node.js v18.0.0, v20.x LTS, atau v22.x LTS
+   - Unduh resmi         : https://nodejs.org/en/download
+   - Cek versi di CMD    : node -v
+   - Cek versi NPM       : npm -v
+
+2. Web Browser:
+   - Google Chrome (Rekomendasi untuk mode Kiosk Fullscreen)
+   - Microsoft Edge (Didukung penuh)
+
+[ 3. DAFTAR DEPENDENSI PAKET (CORE DEPENDENCIES) ]
+-------------------------------------------------------------------------------
+Backend & Database:
+- express             : v5.2.1   (Server REST API)
+- socket.io           : v4.8.3   (Komunikasi real-time WebSocket)
+- better-sqlite3      : v13.0.3  (Database lokal SQLite offline)
+- zod                 : v4.3.6   (Validasi data input)
+- dotenv              : v17.3.1  (Manajemen konfigurasi environment)
+- cors                : v2.8.6   (Cross-Origin Resource Sharing)
+
+Frontend & Grafis:
+- react               : v18.3.1  (Framework UI)
+- react-dom           : v18.3.1  (Renderer React)
+- three               : v0.160.0 (3D WebGL Engine)
+- @react-three/fiber  : v8.15.16 (Three.js React wrapper)
+- @react-three/drei   : v9.96.1  (Helper Three.js)
+- gsap                : v3.14.2  (Animasi drop-in dan transisi kata)
+- lucide-react        : v1.16.0  (Ikon UI Kiosk & Operator)
+- qrcode              : v1.5.4   (Generator QR Code Kiosk & Wi-Fi)
+- canvas-confetti     : v1.9.4   (Efek selebrasi interaktif)
+
+[ 4. KONFIGURASI JARINGAN & WI-FI (100% OFFLINE) ]
+-------------------------------------------------------------------------------
+Sistem ini TIDAK MEMERLUKAN KONEKSI INTERNET saat acara berlangsung.
+- Port Backend : 3001 (REST API, WebSocket, SQLite)
+- Port Frontend: 5173 (Vite Web Application)
+- Nama Wi-Fi   : ccep-shakeshake
+- Sandi Wi-Fi  : ccep12345678
+
+[ 5. CARA INSTALASI MANUAL (VIA TERMINAL CMD / POWERSHELL) ]
+-------------------------------------------------------------------------------
+Jika tidak menggunakan file .bat, Anda dapat menjalankan perintah berikut:
+
+1. Buka Command Prompt (CMD) di folder proyek ini.
+2. Install dependensi paket:
+   npm install --no-audit
+
+3. Lakukan build aset produksi:
+   npm run build
+
+4. Jalankan aplikasi:
+   npm run dev
+
+[ 6. CARA INSTALASI & PENGOPERASIAN 1-KLIK (.BAT) ]
+-------------------------------------------------------------------------------
+1. check-requirements.bat : Memeriksa kesiapan Windows, RAM, Node.js, Port, & Monitor
+2. install.bat            : Menginstall paket dependensi dan build otomatis
+3. start.bat              : Menjalankan server dan otomatis membuka browser
+4. start-dual-screen.bat  : Menjalankan mode 2 layar (Touchscreen + LED Wall)
+5. stop.bat               : Mematikan seluruh proses dengan aman
+
+[ 7. SHORTCUT OPERATOR PADA LAYAR WALL ]
+-------------------------------------------------------------------------------
+- Tombol [ T ]           : Buka / Tutup Toolbar Menu Operator
+- Tombol [ P ]           : Buka / Tutup QR Code Akses HP / Kiosk
+- Tombol [ F ]           : Masuk / Keluar Layar Penuh (Fullscreen)
+- Tombol [ S ] / [Spasi] : Simulasi kata baru masuk ke layar
+===============================================================================

@@ -20,7 +20,7 @@ if not exist "dist\index.html" (
 )
 
 REM 2. Start server in a background window
-echo [INFO] Menjalankan Server Node.js & SQLite lokal...
+echo [INFO] Menjalankan Server Node.js dan SQLite lokal...
 start "WordWall-Server" cmd /c "npm.cmd start"
 
 REM 3. Launch dual-screen kiosk windows
