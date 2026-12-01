@@ -176,13 +176,14 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     const scaleGridY = rawSy;
     const scaleFont = Math.min(scaleGridX * 0.65, scaleGridY * 1.25);
 
-    // Uniform logo scale anchored to primary 2560x1024 layout; logoScaleX condenses CCEP logo horizontally to counter LED horizontal stretch
+    // Uniform logo scale anchored to primary 2560x1024 layout; 1.18x for header items/logos, 1.23x specifically for CCEP logo
     const logoScale = Math.min(W / 2560, H / 1024);
-    const ccepLogoHeight = Math.max(54, Math.round(114 * logoScale));
+    const headerScale = logoScale * 1.18;
+    const ccepLogoHeight = Math.max(66, Math.round(114 * logoScale * 1.23));
     const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 328) * logoScaleX);
-    const rally2027LogoHeight = Math.max(30, Math.round(66 * logoScale));
+    const rally2027LogoHeight = Math.max(36, Math.round(66 * headerScale));
     const rally2027LogoWidth = Math.round(rally2027LogoHeight * (1024 / 613));
-    const rallyLogoHeight = Math.max(34, Math.round(74 * logoScale));
+    const rallyLogoHeight = Math.max(40, Math.round(74 * headerScale));
     const rallyLogoWidth = Math.round(rallyLogoHeight * (1024 / 689));
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -203,12 +204,12 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     const reqIdRef = useRef<number>(0);
     const qRef = useRef<number>(1);
 
-    // Staggered & balanced slot coordinates (shifted +24px down to preserve headroom under top header)
+    // Staggered & balanced slot coordinates (shifted +36px down to preserve headroom under enlarged top header)
     const getResponsiveSlot = (idx: number) => {
       const base = SLOTS_BASE[idx];
       return {
         x: cx + base.dx * scaleGridX,
-        y: cy + (base.dy + 24) * scaleGridY,
+        y: cy + (base.dy + 36) * scaleGridY,
         s: Math.round(base.s * scaleFont),
         max: Math.round(base.max * scaleGridX),
         tilt: base.tilt,
@@ -884,7 +885,7 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
         <header
           className="absolute left-0 right-0 flex items-center justify-between z-20 pointer-events-none"
           style={{
-            top: `${Math.max(28, Math.round(56 * rawSy))}px`,
+            top: `${Math.max(22, Math.round(42 * rawSy))}px`,
             padding: `0 ${Math.max(36, Math.round(64 * rawSx))}px`,
           }}
         >
@@ -899,20 +900,20 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
             }}
             className="shrink-0 max-w-none object-fill"
           />
-          <div className="flex items-center shrink-0" style={{ gap: `${Math.round(24 * logoScale)}px` }}>
+          <div className="flex items-center shrink-0" style={{ gap: `${Math.round(24 * headerScale)}px` }}>
             <div
               className="flex items-center font-label font-extrabold uppercase text-[#f2efef]"
               style={{
-                gap: `${Math.round(10 * logoScale)}px`,
-                fontSize: `${Math.max(14, Math.round(20 * logoScale))}px`,
+                gap: `${Math.round(10 * headerScale)}px`,
+                fontSize: `${Math.max(16, Math.round(20 * headerScale))}px`,
                 letterSpacing: '0.22em',
               }}
             >
               <i
                 className="rounded-full bg-[#e4000f] shadow-[0_0_12px_#e4000f] animate-pulse inline-block"
                 style={{
-                  width: `${Math.max(9, Math.round(12 * logoScale))}px`,
-                  height: `${Math.max(9, Math.round(12 * logoScale))}px`,
+                  width: `${Math.max(10, Math.round(12 * headerScale))}px`,
+                  height: `${Math.max(10, Math.round(12 * headerScale))}px`,
                 }}
               />
               LIVE
@@ -920,21 +921,21 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
             <div
               className="flex items-center bg-[rgba(10,0,2,0.7)] border border-[rgba(255,220,215,0.18)] rounded-[2px]"
               style={{
-                gap: `${Math.round(12 * logoScale)}px`,
-                height: `${Math.max(38, Math.round(58 * logoScale))}px`,
-                padding: `0 ${Math.round(20 * logoScale)}px`,
+                gap: `${Math.round(12 * headerScale)}px`,
+                height: `${Math.max(44, Math.round(58 * headerScale))}px`,
+                padding: `0 ${Math.round(20 * headerScale)}px`,
               }}
             >
               <b
                 className="font-display font-normal leading-none tabular-nums text-white"
-                style={{ fontSize: `${Math.max(20, Math.round(34 * logoScale))}px` }}
+                style={{ fontSize: `${Math.max(24, Math.round(34 * headerScale))}px` }}
               >
                 {displayCount.toLocaleString('en-US')}
               </b>
               <span
                 className="font-label font-extrabold uppercase text-[#b3a8a9] leading-[1.05]"
                 style={{
-                  fontSize: `${Math.max(11, Math.round(16 * logoScale))}px`,
+                  fontSize: `${Math.max(13, Math.round(16 * headerScale))}px`,
                   letterSpacing: '0.2em',
                 }}
               >
