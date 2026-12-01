@@ -111,7 +111,7 @@ export const WordSelectionScreen: React.FC<WordSelectionScreenProps> = ({
       </div>
 
       {/* 3. WORD GRID (4 columns on desktop, 3 on tablet, 2 on mobile) */}
-      <div className="flex-1 overflow-y-auto mt-3 sm:mt-4 pb-28 w-full max-w-[1094px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[8px] sm:gap-[12px] content-start z-10 no-scrollbar">
+      <div className="flex-1 min-h-0 overflow-y-auto mt-3 sm:mt-4 pb-24 w-full max-w-[1094px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-[8px] sm:gap-[12px] content-start z-10 no-scrollbar">
         {filteredWords.map((word) => {
           const isSelected = selectedWord?.id === word.id;
           return (
@@ -151,7 +151,7 @@ export const WordSelectionScreen: React.FC<WordSelectionScreenProps> = ({
 
       {/* 4. FLOATING BOTTOM-RIGHT NEXT CTA (Figma 382:1254) */}
       {selectedWord && (
-        <div className="fixed sm:absolute bottom-4 sm:bottom-6 right-4 sm:right-[43px] z-30">
+        <div className="absolute bottom-4 sm:bottom-6 right-4 sm:right-[43px] z-30">
           <button
             type="button"
             onClick={onContinue}

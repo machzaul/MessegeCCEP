@@ -192,12 +192,12 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     const reqIdRef = useRef<number>(0);
     const qRef = useRef<number>(1);
 
-    // Staggered & balanced slot coordinates
+    // Staggered & balanced slot coordinates (shifted +24px down to preserve headroom under top header)
     const getResponsiveSlot = (idx: number) => {
       const base = SLOTS_BASE[idx];
       return {
         x: cx + base.dx * scaleGridX,
-        y: cy + base.dy * scaleGridY,
+        y: cy + (base.dy + 24) * scaleGridY,
         s: Math.round(base.s * scaleFont),
         max: Math.round(base.max * scaleGridX),
         tilt: base.tilt,
@@ -872,10 +872,11 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
 
         {/* Top Header */}
         <header
-          className="absolute left-0 right-0 top-0 flex items-center justify-between z-20 pointer-events-none"
+          className="absolute left-0 right-0 flex items-center justify-between z-20 pointer-events-none"
           style={{
-            padding: `${Math.max(28, Math.round(36 * rawSy))}px ${Math.max(36, Math.round(64 * rawSx))}px`,
-            height: `${Math.round(64 * rawSy)}px`,
+            top: `${Math.max(58, Math.round(92 * rawSy))}px`,
+            padding: `0 ${Math.max(36, Math.round(64 * rawSx))}px`,
+            height: `${Math.max(44, Math.round(64 * rawSy))}px`,
           }}
         >
           <img

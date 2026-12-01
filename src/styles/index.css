@@ -113,6 +113,7 @@ input, textarea {
   -webkit-user-select: text;
 }
 
+html,
 body {
   margin: 0;
   padding: 0;
@@ -121,7 +122,9 @@ body {
   font-family: 'DM Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow: hidden;
   height: 100vh;
+  height: 100dvh;
   width: 100vw;
+  width: 100dvw;
 }
 
 /* Figma Design System: Words of a Century & Century Wall v6 */

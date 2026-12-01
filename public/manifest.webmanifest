@@ -1,0 +1,17 @@
+{
+  "name": "Words of a Century - CCEP",
+  "short_name": "Century Wall",
+  "start_url": "/input",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050001",
+  "theme_color": "#050001",
+  "icons": [
+    {
+      "src": "/assets/logos/unstoppable-100.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
