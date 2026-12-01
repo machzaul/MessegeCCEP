@@ -176,11 +176,11 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
 
     // Uniform logo scale anchored to primary 2560x1024 layout so logos keep constant proportions at any resolution
     const logoScale = Math.min(W / 2560, H / 1024);
-    const ccepLogoHeight = Math.max(30, Math.round(66 * logoScale));
-    const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 310));
-    const rally2027LogoHeight = Math.max(26, Math.round(56 * logoScale));
+    const ccepLogoHeight = Math.max(36, Math.round(78 * logoScale));
+    const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 328));
+    const rally2027LogoHeight = Math.max(30, Math.round(66 * logoScale));
     const rally2027LogoWidth = Math.round(rally2027LogoHeight * (1024 / 613));
-    const rallyLogoHeight = Math.max(28, Math.round(62 * logoScale));
+    const rallyLogoHeight = Math.max(34, Math.round(74 * logoScale));
     const rallyLogoWidth = Math.round(rallyLogoHeight * (1024 / 689));
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -882,36 +882,36 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
         <header
           className="absolute left-0 right-0 flex items-center justify-between z-20 pointer-events-none"
           style={{
-            top: `${Math.max(48, Math.round(92 * rawSy))}px`,
+            top: `${Math.max(36, Math.round(70 * rawSy))}px`,
             padding: `0 ${Math.max(36, Math.round(64 * rawSx))}px`,
           }}
         >
           <img
             src="/assets/logos/ccep-logo.png"
-            alt="Coca-Cola Europacific Partners"
+            alt="Coca-Cola Europacific Partners Indonesia"
             width={1024}
-            height={310}
+            height={328}
             style={{
               width: `${ccepLogoWidth}px`,
               height: `${ccepLogoHeight}px`,
-              aspectRatio: '1024 / 310',
+              aspectRatio: '1024 / 328',
             }}
             className="shrink-0 max-w-none object-contain"
           />
-          <div className="flex items-center shrink-0" style={{ gap: `${Math.round(22 * logoScale)}px` }}>
+          <div className="flex items-center shrink-0" style={{ gap: `${Math.round(24 * logoScale)}px` }}>
             <div
               className="flex items-center font-label font-extrabold uppercase text-[#f2efef]"
               style={{
                 gap: `${Math.round(10 * logoScale)}px`,
-                fontSize: `${Math.max(13, Math.round(18 * logoScale))}px`,
+                fontSize: `${Math.max(14, Math.round(20 * logoScale))}px`,
                 letterSpacing: '0.22em',
               }}
             >
               <i
                 className="rounded-full bg-[#e4000f] shadow-[0_0_12px_#e4000f] animate-pulse inline-block"
                 style={{
-                  width: `${Math.max(8, Math.round(11 * logoScale))}px`,
-                  height: `${Math.max(8, Math.round(11 * logoScale))}px`,
+                  width: `${Math.max(9, Math.round(12 * logoScale))}px`,
+                  height: `${Math.max(9, Math.round(12 * logoScale))}px`,
                 }}
               />
               LIVE
@@ -920,20 +920,20 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
               className="flex items-center bg-[rgba(10,0,2,0.7)] border border-[rgba(255,220,215,0.18)] rounded-[2px]"
               style={{
                 gap: `${Math.round(12 * logoScale)}px`,
-                height: `${Math.max(34, Math.round(52 * logoScale))}px`,
-                padding: `0 ${Math.round(18 * logoScale)}px`,
+                height: `${Math.max(38, Math.round(58 * logoScale))}px`,
+                padding: `0 ${Math.round(20 * logoScale)}px`,
               }}
             >
               <b
                 className="font-display font-normal leading-none tabular-nums text-white"
-                style={{ fontSize: `${Math.max(18, Math.round(30 * logoScale))}px` }}
+                style={{ fontSize: `${Math.max(20, Math.round(34 * logoScale))}px` }}
               >
                 {displayCount.toLocaleString('en-US')}
               </b>
               <span
                 className="font-label font-extrabold uppercase text-[#b3a8a9] leading-[1.05]"
                 style={{
-                  fontSize: `${Math.max(10, Math.round(15 * logoScale))}px`,
+                  fontSize: `${Math.max(11, Math.round(16 * logoScale))}px`,
                   letterSpacing: '0.2em',
                 }}
               >
