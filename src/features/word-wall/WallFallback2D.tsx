@@ -35,8 +35,13 @@ export const WallFallback2D: React.FC<WallFallback2DProps> = ({ contributions, i
             </span>
           </div>
           <img
-            src="/assets/logos/sales-rally-100.png"
+            src="/assets/logos/sales-rally-2027.png"
             alt="Sales Rally 2027"
+            className="h-9 sm:h-11 w-auto object-contain hidden sm:block rounded-[2px]"
+          />
+          <img
+            src="/assets/logos/sales-rally-100.png"
+            alt="100 Years of Growth in Indonesia"
             className="h-10 sm:h-12 w-auto object-contain hidden sm:block"
           />
         </div>

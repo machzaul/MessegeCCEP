@@ -178,7 +178,9 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     const logoScale = Math.min(W / 2560, H / 1024);
     const ccepLogoHeight = Math.max(30, Math.round(66 * logoScale));
     const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 310));
-    const rallyLogoHeight = Math.max(30, Math.round(64 * logoScale));
+    const rally2027LogoHeight = Math.max(26, Math.round(56 * logoScale));
+    const rally2027LogoWidth = Math.round(rally2027LogoHeight * (1024 / 613));
+    const rallyLogoHeight = Math.max(28, Math.round(62 * logoScale));
     const rallyLogoWidth = Math.round(rallyLogoHeight * (1024 / 689));
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -938,6 +940,18 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
                 Words<br />shared
               </span>
             </div>
+            <img
+              src="/assets/logos/sales-rally-2027.png"
+              alt="Sales Rally 2027"
+              width={1024}
+              height={613}
+              style={{
+                width: `${rally2027LogoWidth}px`,
+                height: `${rally2027LogoHeight}px`,
+                aspectRatio: '1024 / 613',
+              }}
+              className="shrink-0 max-w-none object-contain rounded-[2px]"
+            />
             <img
               src="/assets/logos/sales-rally-100.png"
               alt="100 years of growth in Indonesia"
