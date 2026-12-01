@@ -38,7 +38,8 @@ export const WordWall: React.FC = () => {
   const [showMockup, setShowMockup] = useState(false);
   const [isAuto, setIsAuto] = useState(false);
   const [activeScenario, setActiveScenario] = useState<'live' | number>('live');
-  const [resolutionPreset, setResolutionPreset] = useState<ResolutionPreset>('2560x1024');
+  const [resolutionPreset, setResolutionPreset] = useState<ResolutionPreset>('auto');
+  const [ccepLogoScaleX, setCcepLogoScaleX] = useState<number>(0.76);
   const [showQrModal, setShowQrModal] = useState<boolean>(false);
 
   const [windowSize, setWindowSize] = useState({
@@ -246,7 +247,7 @@ export const WordWall: React.FC = () => {
         <div className="wall-bar animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="name">
             <b>Century Wall (30 Words)</b>
-            <span>LED {dimensions.width === 2560 ? '2560×1024 (5×2m Utama)' : dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : '5×2m / 5×3m'} · {dimensions.width}×{dimensions.height} px · CCEP Sales Rally 2027</span>
+            <span>LED {dimensions.width === 2560 ? '2560×1024 (5×2m)' : dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : 'Auto Responsif'} · {dimensions.width}×{dimensions.height} px · CCEP Sales Rally 2027</span>
           </div>
 
           {/* Resolution Selector */}
@@ -255,19 +256,19 @@ export const WordWall: React.FC = () => {
             <div className="wall-seg">
               <button
                 type="button"
-                aria-pressed={resolutionPreset === '2560x1024'}
-                onClick={() => setResolutionPreset('2560x1024')}
-                title="Fokus Utama LED Wall 2560×1024 px (5×2m responsif)"
-              >
-                2560×1024 <small>LED Utama</small>
-              </button>
-              <button
-                type="button"
                 aria-pressed={resolutionPreset === 'auto'}
                 onClick={() => setResolutionPreset('auto')}
                 title="Menyesuaikan otomatis ke ukuran layar penuh / monitor yang digunakan"
               >
                 Auto <small>Responsif</small>
+              </button>
+              <button
+                type="button"
+                aria-pressed={resolutionPreset === '2560x1024'}
+                onClick={() => setResolutionPreset('2560x1024')}
+                title="Preset LED Wall 2560×1024 px (5×2m)"
+              >
+                2560×1024 <small>LED 5×2m</small>
               </button>
               <button
                 type="button"
@@ -347,6 +348,45 @@ export const WordWall: React.FC = () => {
                 onClick={() => handleScenarioChange(2400)}
               >
                 Sangat ramai <small>2.4k</small>
+              </button>
+            </div>
+          </div>
+
+          {/* Logo Condensation Selector */}
+          <div className="wall-group">
+            <label>Logo CCEP:</label>
+            <div className="wall-seg">
+              <button
+                type="button"
+                aria-pressed={ccepLogoScaleX === 0.7}
+                onClick={() => setCcepLogoScaleX(0.7)}
+                title="Padatkan lebar logo 30% (untuk LED yang sangat ketarik lebar)"
+              >
+                70% <small>Ekstra</small>
+              </button>
+              <button
+                type="button"
+                aria-pressed={ccepLogoScaleX === 0.76}
+                onClick={() => setCcepLogoScaleX(0.76)}
+                title="Padatkan lebar logo 24% agar tidak bantet/ketarik"
+              >
+                76% <small>Padat</small>
+              </button>
+              <button
+                type="button"
+                aria-pressed={ccepLogoScaleX === 0.85}
+                onClick={() => setCcepLogoScaleX(0.85)}
+                title="Padatkan lebar logo 15%"
+              >
+                85% <small>Sedang</small>
+              </button>
+              <button
+                type="button"
+                aria-pressed={ccepLogoScaleX === 1}
+                onClick={() => setCcepLogoScaleX(1)}
+                title="Proporsi file asli 100%"
+              >
+                100% <small>Asli</small>
               </button>
             </div>
           </div>
@@ -441,6 +481,7 @@ export const WordWall: React.FC = () => {
                   activeScenario={activeScenario}
                   stageWidth={dimensions.width}
                   stageHeight={dimensions.height}
+                  logoScaleX={ccepLogoScaleX}
                 />
               )}
 

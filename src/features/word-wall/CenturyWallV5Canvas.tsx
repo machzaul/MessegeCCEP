@@ -14,6 +14,7 @@ interface CenturyWallV5CanvasProps {
   onSimulateArrival?: () => void;
   stageWidth?: number;
   stageHeight?: number;
+  logoScaleX?: number;
 }
 
 export interface WallItem {
@@ -158,6 +159,7 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
       activeScenario = 'live',
       stageWidth = 1920,
       stageHeight = 1152,
+      logoScaleX = 0.76,
     },
     ref
   ) => {
@@ -174,10 +176,10 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     const scaleGridY = rawSy;
     const scaleFont = Math.min(scaleGridX * 0.65, scaleGridY * 1.25);
 
-    // Uniform logo scale anchored to primary 2560x1024 layout so logos keep constant proportions at any resolution
+    // Uniform logo scale anchored to primary 2560x1024 layout; logoScaleX condenses CCEP logo horizontally to counter LED horizontal stretch
     const logoScale = Math.min(W / 2560, H / 1024);
-    const ccepLogoHeight = Math.max(36, Math.round(78 * logoScale));
-    const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 328));
+    const ccepLogoHeight = Math.max(38, Math.round(80 * logoScale));
+    const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 328) * logoScaleX);
     const rally2027LogoHeight = Math.max(30, Math.round(66 * logoScale));
     const rally2027LogoWidth = Math.round(rally2027LogoHeight * (1024 / 613));
     const rallyLogoHeight = Math.max(34, Math.round(74 * logoScale));
@@ -894,9 +896,8 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
             style={{
               width: `${ccepLogoWidth}px`,
               height: `${ccepLogoHeight}px`,
-              aspectRatio: '1024 / 328',
             }}
-            className="shrink-0 max-w-none object-contain"
+            className="shrink-0 max-w-none object-fill"
           />
           <div className="flex items-center shrink-0" style={{ gap: `${Math.round(24 * logoScale)}px` }}>
             <div
