@@ -6,11 +6,11 @@ interface KioskHeaderProps {
 
 export const KioskHeader: React.FC<KioskHeaderProps> = ({ className = '' }) => {
   return (
-    <header className={`w-full flex items-center justify-between gap-3 h-[36px] sm:h-[46px] ${className}`}>
+    <header className={`w-full flex items-center justify-between gap-3 min-h-[42px] sm:min-h-[64px] ${className}`}>
       <img
         src="/assets/logos/ccep-logo.png"
         alt="Coca-Cola Europacific Partners"
-        className="h-[28px] sm:h-[44px] w-auto object-contain select-none pointer-events-none"
+        className="h-[40px] sm:h-[64px] w-auto object-contain select-none pointer-events-none"
       />
       <div className="flex items-center gap-2.5 sm:gap-3.5 select-none pointer-events-none">
         <img

@@ -17,7 +17,7 @@ export const WallFallback2D: React.FC<WallFallback2DProps> = ({ contributions, i
         <img
           src="/assets/logos/ccep-logo.png"
           alt="Coca-Cola Europacific Partners Indonesia"
-          className="h-10 sm:h-12 w-auto object-contain"
+          className="h-14 sm:h-16 w-auto object-contain"
         />
 
         <div className="flex items-center gap-4">

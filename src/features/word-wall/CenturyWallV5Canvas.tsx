@@ -178,7 +178,7 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
 
     // Uniform logo scale anchored to primary 2560x1024 layout; logoScaleX condenses CCEP logo horizontally to counter LED horizontal stretch
     const logoScale = Math.min(W / 2560, H / 1024);
-    const ccepLogoHeight = Math.max(38, Math.round(80 * logoScale));
+    const ccepLogoHeight = Math.max(54, Math.round(114 * logoScale));
     const ccepLogoWidth = Math.round(ccepLogoHeight * (1024 / 328) * logoScaleX);
     const rally2027LogoHeight = Math.max(30, Math.round(66 * logoScale));
     const rally2027LogoWidth = Math.round(rally2027LogoHeight * (1024 / 613));
@@ -884,7 +884,7 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
         <header
           className="absolute left-0 right-0 flex items-center justify-between z-20 pointer-events-none"
           style={{
-            top: `${Math.max(36, Math.round(70 * rawSy))}px`,
+            top: `${Math.max(28, Math.round(56 * rawSy))}px`,
             padding: `0 ${Math.max(36, Math.round(64 * rawSx))}px`,
           }}
         >
