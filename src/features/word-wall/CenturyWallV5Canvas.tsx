@@ -64,18 +64,18 @@ const WEIGHT_50 = [
 ];
 
 const FIRST_NAMES = [
-  'Rina','Andi','Dewi','Budi','Rizky','Maya','Fajar','Intan','Yoga','Nadia',
-  'Hendra','Putri','Arif','Lina','Dimas','Tika','Reza','Ayu','Bayu','Citra',
-  'Gilang','Nina','Wahyu','Rani','Agus','Sri','Eko','Wulan','Joko','Fitri',
-  'Hadi','Indah','Kevin','Laras','Made','Nyoman','Oki','Pratiwi','Rudi','Siti',
-  'Teguh','Umi','Vina','Wawan','Yanti','Zaki','Bagus','Dian','Galih','Hana',
-  'Irfan','Jihan','Kurnia','Lukman','Mega','Nanda','Okta','Panji','Raka','Salsa',
-  'Tomi','Ulfa','Yusuf','Ketut','Wayan','Cahya'
+  'Rina', 'Andi', 'Dewi', 'Budi', 'Rizky', 'Maya', 'Fajar', 'Intan', 'Yoga', 'Nadia',
+  'Hendra', 'Putri', 'Arif', 'Lina', 'Dimas', 'Tika', 'Reza', 'Ayu', 'Bayu', 'Citra',
+  'Gilang', 'Nina', 'Wahyu', 'Rani', 'Agus', 'Sri', 'Eko', 'Wulan', 'Joko', 'Fitri',
+  'Hadi', 'Indah', 'Kevin', 'Laras', 'Made', 'Nyoman', 'Oki', 'Pratiwi', 'Rudi', 'Siti',
+  'Teguh', 'Umi', 'Vina', 'Wawan', 'Yanti', 'Zaki', 'Bagus', 'Dian', 'Galih', 'Hana',
+  'Irfan', 'Jihan', 'Kurnia', 'Lukman', 'Mega', 'Nanda', 'Okta', 'Panji', 'Raka', 'Salsa',
+  'Tomi', 'Ulfa', 'Yusuf', 'Ketut', 'Wayan', 'Cahya'
 ];
 
 const LAST_NAMES = [
-  '','','',' S',' P',' K',' W',' R',' A',' H',' N',' M',
-  ' Putra',' Sari',' Pratama',' Wijaya',' Lubis',' Siregar',' Nasution',' Tanjung'
+  '', '', '', ' S', ' P', ' K', ' W', ' R', ' A', ' H', ' N', ' M',
+  ' Putra', ' Sari', ' Pratama', ' Wijaya', ' Lubis', ' Siregar', ' Nasution', ' Tanjung'
 ];
 
 export const pickRandomWord = (): string => {
@@ -100,44 +100,44 @@ export const SLOTS_BASE = [
   // Baris 1 (Row 0, dy = -355): Geser KIRI (-45px)
   { dx: -765, dy: -355, s: 64, max: 260, tilt: -0.060 },
   { dx: -405, dy: -360, s: 56, max: 290, tilt: -0.069 },
-  { dx:  -45, dy: -358, s: 56, max: 290, tilt: -0.079 },
-  { dx:  315, dy: -355, s: 68, max: 280, tilt: -0.073 },
-  { dx:  675, dy: -350, s: 68, max: 260, tilt: -0.076 },
+  { dx: -45, dy: -358, s: 56, max: 290, tilt: -0.079 },
+  { dx: 315, dy: -355, s: 68, max: 280, tilt: -0.073 },
+  { dx: 675, dy: -350, s: 68, max: 260, tilt: -0.076 },
 
   // Baris 2 (Row 1, dy = -225): Geser KANAN (+55px) -> selisih 100px dari baris 1
   { dx: -665, dy: -225, s: 60, max: 270, tilt: -0.063 },
   { dx: -305, dy: -222, s: 56, max: 290, tilt: -0.068 },
-  { dx:   55, dy: -225, s: 62, max: 260, tilt: -0.054 },
-  { dx:  415, dy: -228, s: 64, max: 270, tilt: -0.064 },
-  { dx:  775, dy: -224, s: 64, max: 240, tilt: -0.056 },
+  { dx: 55, dy: -225, s: 62, max: 260, tilt: -0.054 },
+  { dx: 415, dy: -228, s: 64, max: 270, tilt: -0.064 },
+  { dx: 775, dy: -224, s: 64, max: 240, tilt: -0.056 },
 
   // Baris 3 (Row 2, dy = -95): Geser KIRI (-50px) -> selisih 105px dari baris 2
-  { dx: -770, dy:  -95, s: 62, max: 260, tilt: -0.063 },
-  { dx: -410, dy:  -98, s: 60, max: 280, tilt: -0.064 },
-  { dx:  -50, dy:  -95, s: 56, max: 290, tilt: -0.061 },
-  { dx:  310, dy:  -92, s: 68, max: 285, tilt: -0.067 },
-  { dx:  670, dy:  -95, s: 64, max: 260, tilt: -0.052 },
+  { dx: -770, dy: -95, s: 62, max: 260, tilt: -0.063 },
+  { dx: -410, dy: -98, s: 60, max: 280, tilt: -0.064 },
+  { dx: -50, dy: -95, s: 56, max: 290, tilt: -0.061 },
+  { dx: 310, dy: -92, s: 68, max: 285, tilt: -0.067 },
+  { dx: 670, dy: -95, s: 64, max: 260, tilt: -0.052 },
 
   // Baris 4 (Row 3, dy = +35): Geser KANAN (+55px) -> selisih 105px dari baris 3
-  { dx: -665, dy:   35, s: 64, max: 270, tilt: -0.056 },
-  { dx: -305, dy:   38, s: 60, max: 260, tilt: -0.071 },
-  { dx:   55, dy:   35, s: 68, max: 275, tilt: -0.067 },
-  { dx:  415, dy:   32, s: 58, max: 260, tilt: -0.067 },
-  { dx:  775, dy:   35, s: 64, max: 230, tilt: -0.052 },
+  { dx: -665, dy: 35, s: 64, max: 270, tilt: -0.056 },
+  { dx: -305, dy: 38, s: 60, max: 260, tilt: -0.071 },
+  { dx: 55, dy: 35, s: 68, max: 275, tilt: -0.067 },
+  { dx: 415, dy: 32, s: 58, max: 260, tilt: -0.067 },
+  { dx: 775, dy: 35, s: 64, max: 230, tilt: -0.052 },
 
   // Baris 5 (Row 4, dy = +165): Geser KIRI (-45px) -> selisih 100px dari baris 4
-  { dx: -765, dy:  165, s: 68, max: 260, tilt: -0.078 },
-  { dx: -405, dy:  162, s: 64, max: 275, tilt: -0.069 },
-  { dx:  -45, dy:  165, s: 68, max: 290, tilt: -0.078 },
-  { dx:  315, dy:  168, s: 58, max: 275, tilt: -0.059 },
-  { dx:  675, dy:  165, s: 60, max: 260, tilt: -0.059 },
+  { dx: -765, dy: 165, s: 68, max: 260, tilt: -0.078 },
+  { dx: -405, dy: 162, s: 64, max: 275, tilt: -0.069 },
+  { dx: -45, dy: 165, s: 68, max: 290, tilt: -0.078 },
+  { dx: 315, dy: 168, s: 58, max: 275, tilt: -0.059 },
+  { dx: 675, dy: 165, s: 60, max: 260, tilt: -0.059 },
 
   // Baris 6 (Row 5, dy = +295): Geser KANAN (+55px) -> selisih 100px dari baris 5
-  { dx: -665, dy:  295, s: 68, max: 270, tilt: -0.068 },
-  { dx: -305, dy:  292, s: 64, max: 260, tilt: -0.069 },
-  { dx:   55, dy:  295, s: 58, max: 275, tilt: -0.073 },
-  { dx:  415, dy:  298, s: 64, max: 265, tilt: -0.073 },
-  { dx:  775, dy:  295, s: 68, max: 230, tilt: -0.078 },
+  { dx: -665, dy: 295, s: 68, max: 270, tilt: -0.068 },
+  { dx: -305, dy: 292, s: 64, max: 260, tilt: -0.069 },
+  { dx: 55, dy: 295, s: 58, max: 275, tilt: -0.073 },
+  { dx: 415, dy: 298, s: 64, max: 265, tilt: -0.073 },
+  { dx: 775, dy: 295, s: 68, max: 230, tilt: -0.078 },
 ];
 
 // Fill sequence for 30 slots
@@ -173,6 +173,13 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     const scaleGridX = Math.min(rawSx, Math.max(rawSy * 1.5, rawSx * 0.94));
     const scaleGridY = rawSy;
     const scaleFont = Math.min(scaleGridX * 0.65, scaleGridY * 1.25);
+
+    // Uniform logo scale anchored to primary 2560x1024 layout so logos keep constant proportions at any resolution
+    const logoScale = Math.min(W / 2560, H / 1024);
+    const ccepLogoHeight = Math.max(28, Math.round(58 * logoScale));
+    const ccepLogoWidth = Math.round(ccepLogoHeight * (717 / 120));
+    const rallyLogoHeight = Math.max(26, Math.round(54 * logoScale));
+    const rallyLogoWidth = Math.round(rallyLogoHeight * (406 / 120));
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stageRef = useRef<HTMLDivElement>(null);
@@ -539,7 +546,7 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
           loadLiveContributions(contributions);
         }
       },
-      setAuto: () => {},
+      setAuto: () => { },
     }));
 
     // Listen to live incoming from kiosk
@@ -780,13 +787,13 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
             arrive(e.data);
           }
         };
-      } catch (_) {}
+      } catch (_) { }
 
       const handleStorage = (e: StorageEvent) => {
         if (e.key === 'woc-wall' && e.newValue) {
           try {
             arrive(JSON.parse(e.newValue));
-          } catch (_) {}
+          } catch (_) { }
         }
       };
 
@@ -809,23 +816,22 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
     return (
       <div
         ref={stageRef}
-        className={`relative overflow-hidden bg-[#050001] select-none ${
-          isArrivalActive ? 'arrival' : ''
-        }`}
+        className={`relative overflow-hidden bg-[#050001] select-none ${isArrivalActive ? 'arrival' : ''
+          }`}
         style={{
           width: `${W}px`,
           height: `${H}px`,
           color: '#f2efef',
         }}
       >
-        {/* Background KV layer: 100% 100% so red dots & streaks at top and bottom are fully visible without cropping */}
+        {/* Background KV layer: cover so background circles & artwork stay proportional without horizontal stretching */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             backgroundColor: '#050001',
             backgroundImage: `url('/assets/backgrounds/wall-bg.png')`,
             backgroundPosition: 'center center',
-            backgroundSize: '100% 100%',
+            backgroundSize: 'cover',
             backgroundRepeat: 'no-repeat',
           }}
           aria-hidden="true"
@@ -874,31 +880,36 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
         <header
           className="absolute left-0 right-0 flex items-center justify-between z-20 pointer-events-none"
           style={{
-            top: `${Math.max(58, Math.round(92 * rawSy))}px`,
+            top: `${Math.max(48, Math.round(92 * rawSy))}px`,
             padding: `0 ${Math.max(36, Math.round(64 * rawSx))}px`,
-            height: `${Math.max(44, Math.round(64 * rawSy))}px`,
           }}
         >
           <img
             src="/assets/logos/ccep-logo.png"
             alt="Coca-Cola Europacific Partners Indonesia"
-            style={{ height: `${Math.max(40, Math.round(56 * Math.min(rawSx, rawSy)))}px` }}
-            className="w-auto object-contain"
+            width={717}
+            height={120}
+            style={{
+              width: `${ccepLogoWidth}px`,
+              height: `${ccepLogoHeight}px`,
+              aspectRatio: '717 / 120',
+            }}
+            className="shrink-0 max-w-none object-contain"
           />
-          <div className="flex items-center" style={{ gap: `${Math.round(22 * scaleFont)}px` }}>
+          <div className="flex items-center shrink-0" style={{ gap: `${Math.round(22 * logoScale)}px` }}>
             <div
               className="flex items-center font-label font-extrabold uppercase text-[#f2efef]"
               style={{
-                gap: `${Math.round(10 * scaleFont)}px`,
-                fontSize: `${Math.max(14, Math.round(18 * scaleFont))}px`,
+                gap: `${Math.round(10 * logoScale)}px`,
+                fontSize: `${Math.max(13, Math.round(18 * logoScale))}px`,
                 letterSpacing: '0.22em',
               }}
             >
               <i
                 className="rounded-full bg-[#e4000f] shadow-[0_0_12px_#e4000f] animate-pulse inline-block"
                 style={{
-                  width: `${Math.round(11 * scaleFont)}px`,
-                  height: `${Math.round(11 * scaleFont)}px`,
+                  width: `${Math.max(8, Math.round(11 * logoScale))}px`,
+                  height: `${Math.max(8, Math.round(11 * logoScale))}px`,
                 }}
               />
               LIVE
@@ -906,21 +917,21 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
             <div
               className="flex items-center bg-[rgba(10,0,2,0.7)] border border-[rgba(255,220,215,0.18)] rounded-[2px]"
               style={{
-                gap: `${Math.round(12 * scaleFont)}px`,
-                height: `${Math.max(42, Math.round(52 * rawSy))}px`,
-                padding: `0 ${Math.round(18 * scaleFont)}px`,
+                gap: `${Math.round(12 * logoScale)}px`,
+                height: `${Math.max(34, Math.round(52 * logoScale))}px`,
+                padding: `0 ${Math.round(18 * logoScale)}px`,
               }}
             >
               <b
                 className="font-display font-normal leading-none tabular-nums text-white"
-                style={{ fontSize: `${Math.max(22, Math.round(30 * scaleFont))}px` }}
+                style={{ fontSize: `${Math.max(18, Math.round(30 * logoScale))}px` }}
               >
                 {displayCount.toLocaleString('en-US')}
               </b>
               <span
                 className="font-label font-extrabold uppercase text-[#b3a8a9] leading-[1.05]"
                 style={{
-                  fontSize: `${Math.max(12, Math.round(15 * scaleFont))}px`,
+                  fontSize: `${Math.max(10, Math.round(15 * logoScale))}px`,
                   letterSpacing: '0.2em',
                 }}
               >
@@ -930,8 +941,14 @@ export const CenturyWallV5Canvas = forwardRef<CenturyWallHandle, CenturyWallV5Ca
             <img
               src="/assets/logos/sales-rally-100.png"
               alt="Sales Rally 2027 · 100 years of growth in Indonesia"
-              style={{ height: `${Math.max(38, Math.round(52 * Math.min(rawSx, rawSy)))}px` }}
-              className="w-auto object-contain"
+              width={406}
+              height={120}
+              style={{
+                width: `${rallyLogoWidth}px`,
+                height: `${rallyLogoHeight}px`,
+                aspectRatio: '406 / 120',
+              }}
+              className="shrink-0 max-w-none object-contain"
             />
           </div>
         </header>

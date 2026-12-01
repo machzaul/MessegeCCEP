@@ -26,7 +26,7 @@ function isWebGLAvailable(): boolean {
   }
 }
 
-export type ResolutionPreset = 'auto' | '5906x2362' | '5376x1536' | '1920x1152' | '1920x1080';
+export type ResolutionPreset = 'auto' | '2560x1024' | '5906x2362' | '5376x1536' | '1920x1152' | '1920x1080';
 
 export const WordWall: React.FC = () => {
   const [contributions, setContributions] = useState<Contribution[]>([]);
@@ -38,7 +38,7 @@ export const WordWall: React.FC = () => {
   const [showMockup, setShowMockup] = useState(false);
   const [isAuto, setIsAuto] = useState(false);
   const [activeScenario, setActiveScenario] = useState<'live' | number>('live');
-  const [resolutionPreset, setResolutionPreset] = useState<ResolutionPreset>('auto');
+  const [resolutionPreset, setResolutionPreset] = useState<ResolutionPreset>('2560x1024');
   const [showQrModal, setShowQrModal] = useState<boolean>(false);
 
   const [windowSize, setWindowSize] = useState({
@@ -66,6 +66,13 @@ export const WordWall: React.FC = () => {
   const dimensions = useMemo(() => {
     const winW = windowSize.w;
     const winH = windowSize.h - (showToolbar ? 62 : 0);
+
+    if (resolutionPreset === '2560x1024') {
+      const targetW = 2560;
+      const targetH = 1024;
+      const scale = Math.min(winW / targetW, winH / targetH);
+      return { width: targetW, height: targetH, scaleFactor: scale };
+    }
 
     if (resolutionPreset === '5906x2362') {
       const targetW = 5906;
@@ -239,13 +246,21 @@ export const WordWall: React.FC = () => {
         <div className="wall-bar animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="name">
             <b>Century Wall (30 Words)</b>
-            <span>LED {dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : '5×2m / 5×3m'} · {dimensions.width}×{dimensions.height} px · CCEP Sales Rally 2027</span>
+            <span>LED {dimensions.width === 2560 ? '2560×1024 (5×2m Utama)' : dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : '5×2m / 5×3m'} · {dimensions.width}×{dimensions.height} px · CCEP Sales Rally 2027</span>
           </div>
 
           {/* Resolution Selector */}
           <div className="wall-group">
             <label>Resolusi:</label>
             <div className="wall-seg">
+              <button
+                type="button"
+                aria-pressed={resolutionPreset === '2560x1024'}
+                onClick={() => setResolutionPreset('2560x1024')}
+                title="Fokus Utama LED Wall 2560×1024 px (5×2m responsif)"
+              >
+                2560×1024 <small>LED Utama</small>
+              </button>
               <button
                 type="button"
                 aria-pressed={resolutionPreset === 'auto'}
@@ -455,7 +470,7 @@ export const WordWall: React.FC = () => {
         {/* Display Resolution Footnote in Mockup mode */}
         {showMockup && (
           <div className="wall-size">
-            LED {dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : 'Display'} · {dimensions.width}×{dimensions.height} px
+            LED {dimensions.width === 2560 || dimensions.width === 5906 ? '5×2 m' : dimensions.width === 5376 ? '5×3 m' : 'Display'} · {dimensions.width}×{dimensions.height} px
           </div>
         )}
       </div>
